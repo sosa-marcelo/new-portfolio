@@ -1,0 +1,125 @@
+---
+import { existsSync } from 'node:fs'
+const url = '/Marcelo-Sosa-es.pdf'
+const hasCV = existsSync('public' + url)
+---
+
+<div class="page wrap">
+  <div class="front portrait-box">
+    <div>
+      <h1>Sobre mí</h1>
+      <p class="lead">
+        Soy Marcelo, ingeniero de software en Asunción. Me interesa entender qué pasa entre un clic
+        y el momento en que una operación queda registrada.
+      </p>
+      <p class="lead">
+        Esa pregunta me llevó de los pedidos en comercio electrónico a los movimientos de dinero en
+        fintech. Hoy trabajo en el equipo de backend de Mango.
+      </p>
+      {hasCV && (
+        <div class="links">
+          <a class="inline" download href={url}>
+            Descargar CV
+          </a>
+        </div>
+      )}
+    </div>
+    <figure>
+      <div class="photo">
+        <span aria-hidden="true" class="gl-mark">
+          <img alt="" class="gl-main" height="100" src="/glosa/simbolo-principal.svg" width="100" />
+          <img alt="" class="gl-inverse" height="100" src="/glosa/simbolo-blanco.svg" width="100" />
+        </span>
+      </div>
+    </figure>
+  </div>
+  <section class="band split">
+    <div>
+      <h2>Trayectoria</h2>
+    </div>
+    <div class="full">
+      <div class="job">
+        <h3>Mango</h3>
+        <p>Backend Developer</p>
+        <small>Mar 2026 – Actualidad</small>
+        <p>
+          Diseñé un motor configurable para unificar señales biométricas. También trabajé en
+          procesos de desarrollo con agentes de IA y revisión humana de cambios sensibles.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Vaquita</h3>
+        <p>Full-Stack Developer</p>
+        <small>Ago 2025 – Mar 2026</small>
+        <p>
+          Diseñé una función de análisis de gastos con reglas de clasificación. Al investigar
+          inconsistencias financieras, resolví problemas de concurrencia con bloqueos
+          transaccionales.
+        </p>
+      </div>
+      <div class="job">
+        <h3>ITTI / Monchis</h3>
+        <p>Backend Developer</p>
+        <small>Ene 2024 – Jun 2025</small>
+        <p>
+          Optimicé consultas en PostgreSQL e integré servicios para gestionar pedidos y tiempos de
+          preparación. Trabajé con AWS Lambda, caché y persistencia.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Penguin Lab</h3>
+        <p>Web Developer</p>
+        <small>Mar 2023 – Ene 2024</small>
+        <p>
+          En la Software Factory lideré a tres desarrolladores junior. Trabajé en una aplicación
+          inmobiliaria y en interfaces de visualización interactiva.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="band split">
+    <div>
+      <h2>Enseñar y aprender</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Como instructor de programación, facilité talleres y acompañé a equipos en hackathons.
+        Cuando trabajo con alguien que está empezando, me interesa que pueda explicar por qué eligió
+        un camino y qué probaría si falla.
+      </p>
+      <p>
+        Desde 2024 estudio Ingeniería en Informática en la Universidad Americana. Fuera del trabajo
+        exploro cómo se construye un producto propio, desde el modelo de datos hasta la experiencia
+        de usarlo todos los días.
+      </p>
+    </div>
+  </section>
+  <section class="band split">
+    <div>
+      <h2>Cómo trabajo</h2>
+      <figure class="wing">
+        <img
+          alt="Grabado de una libélula con las alas extendidas"
+          loading="lazy"
+          src="/glosa/libelula.webp"
+        />
+        <figcaption class="gl-note">¿Qué necesita mi revisión?</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>
+        Trabajo con TypeScript, JavaScript, Node.js, NestJS y Express en el backend, y con React en
+        la interfaz. Uso SQL y PostgreSQL para modelar datos, y también tengo experiencia con
+        MongoDB, Redis y Supabase.
+      </p>
+      <p>
+        En infraestructura trabajé con AWS Lambda, API Gateway, S3 y CloudWatch. Para automatizar
+        procesos combino Python, Git y CI/CD. Con agentes como Codex y Claude Code, me interesa
+        decidir qué delegar y dónde mantener la revisión humana.
+      </p>
+      <a class="inline" href="/es/proyectos/">
+        Ver mis proyectos
+      </a>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { href } from '../lib/site'
+interface Props {
+  projects: CollectionEntry<'projects'>[]
+  home?: boolean
+}
+const { projects, home } = Astro.props
+const Heading = home ? 'h3' : 'h2'
+---
+
+<div class="projects">
+  {projects.map((p) => (
+    <a class="project" href={href(p)} lang={p.data.lang}>
+      <div class:list={['cover', p.data.key === 'sm-finances' ? 'coins' : 'files']}>
+        <img loading="lazy" src={p.data.cover} alt="" />
+        {p.data.key === 'sm-finances' && (
+          <div aria-hidden="true" class="identity">
+            <em>SM</em>Finances
+          </div>
+        )}
+      </div>
+      <Heading>{p.data.title}</Heading>
+      <p>{p.data.description}</p>
+      <div class="meta">
+        <span>{p.data.category}</span>
+        <i></i>
+        {p.data.status}
+      </div>
+    </a>
+  ))}
+</div>

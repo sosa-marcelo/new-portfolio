@@ -1,0 +1,82 @@
+@import url("./fonts.css");
+:root {
+  --gl-carmin: #912138;
+  --gl-azul: #142844;
+  --gl-blanco: #FFFFFF;
+  --gl-tinta: #19273C;
+  --gl-grafito: #535E6B;
+  --gl-papel: #EAE8E1;
+  --gl-rubor: #FFC1BD;
+  --gl-titulo: "Work Sans", Arial, sans-serif;
+  --gl-lectura: "Lora", Georgia, serif;
+  --gl-nota: "Caveat", cursive;
+  --gl-mono: "DM Mono", "Courier New", monospace;
+  --gl-1: 5px; --gl-2: 10px; --gl-3: 20px; --gl-4: 30px; --gl-5: 40px; --gl-6: 60px; --gl-7: 80px; --gl-8: 120px;
+}
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --gl-bg:var(--gl-blanco); --gl-text:var(--gl-tinta); --gl-head:var(--gl-azul);
+  --gl-link:var(--gl-carmin); --gl-muted:var(--gl-grafito); --gl-panel:var(--gl-papel); --gl-panel-line:transparent;
+  --gl-underline:url("./subrayado.svg");
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --gl-bg:var(--gl-azul); --gl-text:var(--gl-blanco); --gl-head:var(--gl-blanco);
+  --gl-link:var(--gl-rubor); --gl-muted:var(--gl-papel); --gl-panel:transparent; --gl-panel-line:var(--gl-papel);
+  --gl-underline:url("./subrayado-oscuro.svg");
+}
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --gl-bg:var(--gl-azul); --gl-text:var(--gl-blanco); --gl-head:var(--gl-blanco);
+    --gl-link:var(--gl-rubor); --gl-muted:var(--gl-papel); --gl-panel:transparent; --gl-panel-line:var(--gl-papel);
+    --gl-underline:url("./subrayado-oscuro.svg");
+  }
+}
+.gl-page {background:var(--gl-bg);color:var(--gl-text);font:400 1.125rem/1.61 var(--gl-lectura)}
+.gl-h1,.gl-h2 {font-family:var(--gl-titulo);font-weight:700;letter-spacing:-.045em;color:var(--gl-head);text-wrap:balance}
+.gl-h1 {font-size:var(--h1-size);line-height:var(--h1-leading)}
+.gl-h2 {font-size:var(--h2-size);line-height:var(--h2-leading)}
+.gl-meta,.gl-page code {font:400 .875rem/1.5 var(--gl-mono)}
+.gl-meta {color:var(--gl-muted)}
+.gl-note {color:var(--gl-link);font:700 1.75rem/1.14 var(--gl-nota)}
+.gl-under {position:relative;white-space:nowrap}
+.gl-under::after {content:"";display:block;position:absolute;bottom:-.11em;left:0;width:100%;height:.16em;background:var(--gl-underline) no-repeat center / 100% 100%}
+.gl-page a {color:var(--gl-link);text-decoration:underline;text-underline-offset:.2em}
+.gl-page a:hover {text-decoration-thickness:.16em}
+.gl-page :focus-visible {outline:3px solid var(--gl-link);outline-offset:5px}
+.gl-mark {display:inline-block;width:var(--gl-width,190px);padding:calc(var(--gl-width,190px)*.07);box-sizing:content-box;vertical-align:middle}
+.gl-mark img {display:block;width:100%;height:auto}
+.gl-mark .gl-inverse, [data-theme=dark] .gl-mark .gl-main {display:none}
+[data-theme=dark] .gl-mark .gl-inverse {display:block}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme]) .gl-mark .gl-main {display:none}
+  :root:not([data-theme]) .gl-mark .gl-inverse {display:block}
+}
+:root{
+ --h1-size:4.5rem;--h1-leading:1;--h2-size:2.25rem;--h2-leading:1.111111;
+ --gl-transition:150ms ease-out
+}
+@media(max-width:1050px){
+ :root{--h1-size:2.625rem;--h1-leading:1.047619;--h2-size:1.8125rem;--h2-leading:1.103448}
+}
+.gl-btn,.gl-btn-2,.gl-field{font:400 1rem/1.5 var(--gl-titulo);min-height:44px;border-radius:0;border:1px solid var(--gl-head);padding:10px 20px}
+.gl-btn,.gl-btn-2[aria-pressed=true]{background:var(--gl-head);color:var(--gl-bg)}
+.gl-btn-2,.gl-field{background:transparent;color:var(--gl-head)}
+.gl-btn:hover,.gl-btn-2[aria-pressed=true]:hover{background:var(--gl-link);color:var(--gl-bg)}
+.gl-label,.gl-error{font:400 .875rem/1.5 var(--gl-mono)}
+.gl-error:not(:empty){color:var(--gl-link);margin:0 0 20px}
+.gl-field[aria-invalid=true]{border:2px solid var(--gl-link)}
+.gl-panel{padding:20px;background:var(--gl-panel);border:1px solid var(--gl-panel-line)}
+@keyframes gl-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes gl-appear{from{opacity:0}to{opacity:1}}
+.gl-under::after,.gl-circle::after{animation:gl-draw 400ms ease-out both}
+.gl-note{animation:gl-appear 200ms ease-out both}
+.hero:not(.contact) .city{animation-delay:400ms}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.gl-circle{position:relative;display:inline-block}
+.gl-circle::after{content:"";position:absolute;inset:-.2em;pointer-events:none;background:url("./anotacion.svg") center/contain no-repeat}
+[data-theme=dark] .gl-circle::after{background-image:url("./anotacion-oscuro.svg")}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .gl-circle::after{background-image:url("./anotacion-oscuro.svg")}}

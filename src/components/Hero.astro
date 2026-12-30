@@ -1,0 +1,69 @@
+---
+import Social from './Social.astro'
+import { url, descriptions, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+  contact?: boolean
+}
+const { lang, contact } = Astro.props,
+  en = lang === 'en'
+---
+
+<section class:list={['hero', { contact }]}>
+  <div class="wrap intro">
+    {contact ? (
+      <>
+        <h1>{en ? 'Get in touch' : 'Hablemos'}</h1>
+        <p>{descriptions[lang].contact}</p>
+        <div class="links">
+          <a class="inline" href="https://linkedin.com/in/sosamarcelo">
+            LinkedIn
+          </a>
+          <a class="inline" href="https://github.com/sosa-marcelo">
+            GitHub
+          </a>
+        </div>
+      </>
+    ) : (
+      <>
+        <h1 class="gl-h1">
+          {en ? 'Hi, I’m' : 'Hola, soy'}
+          <br />
+          Marcelo <span class="gl-under">Sosa.</span>
+        </h1>
+        <p>
+          {en
+            ? 'I build digital products and write about what I learn.'
+            : 'Creo productos digitales y escribo sobre lo que aprendo.'}
+        </p>
+        <div class="links">
+          <a class="inline" href={url(lang, 'about')}>
+            {en ? 'About me' : 'Sobre mí'}
+          </a>
+          <a class="inline" href={url(lang, 'projects')}>
+            {en ? 'View projects' : 'Ver proyectos'}
+          </a>
+          <Social lang={lang} contact />
+        </div>
+        <div class="location gl-meta" lang="en">
+          Software Engineer <i></i> Backend
+        </div>
+      </>
+    )}
+  </div>
+  <div class="landscape">
+    <img
+      src="/bahia.webp"
+      width="1536"
+      height="1024"
+      style="height:auto"
+      fetchpriority="high"
+      alt={
+        en
+          ? 'Asunción Bay, the Palacio de los López and a boat on the river.'
+          : 'Ilustración de la bahía de Asunción, Paraguay, con el Palacio de los López y un bote en el río.'
+      }
+    />
+    <span class="gl-note city">{en ? 'From Asunción, Paraguay' : 'Desde Asunción, Paraguay'}</span>
+  </div>
+</section>

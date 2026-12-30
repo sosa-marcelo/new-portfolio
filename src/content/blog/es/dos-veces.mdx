@@ -1,0 +1,42 @@
+---
+lang: "es"
+key: "dos-veces"
+title: "Dos solicitudes para una sola plaza"
+description: "Un ejemplo de concurrencia con dos solicitudes, una sola reserva y una prueba que se puede repetir."
+category: "Ingeniería de software"
+order: 1
+related: "sm-finances"
+draft: true
+---
+
+import Example from '../../../components/Example.tsx'
+
+## La última plaza
+
+Queda una plaza para un taller. Dos personas la ven disponible y pulsan “Reservar” casi al mismo tiempo. Las dos reciben una confirmación. ¿Dónde está el error?
+
+<p class="gl-note marginal">¿Qué pasa entre leer y escribir?</p>
+
+Si el servidor primero consulta la disponibilidad y después registra la reserva, hay un intervalo entre las dos operaciones. En ese intervalo, otra solicitud puede leer exactamente el mismo dato.
+
+> Ver una plaza libre no equivale a reservarla.
+
+## Poner la condición en la escritura
+
+Supongamos que cada plaza tiene una sola fila en PostgreSQL. Podemos pedir que el cambio se haga únicamente si la plaza sigue disponible y comprobar si la base devolvió una fila.
+
+<pre aria-label="SQL" tabindex="0"><code><b>UPDATE</b> seats
+<b>SET</b> booked_by = <span>$1</span>
+<b>WHERE</b> id = <span>$2</span>
+  <b>AND</b> booked_by <b>IS NULL</b>
+<b>RETURNING</b> id;</code></pre>
+
+<Example client:visible choices={[{"label": "Comparar dos pasos", "answer": "A y B leen “disponible”. Las dos solicitudes intentan confirmar la misma plaza."}, {"label": "Probar una operación", "answer": "A modifica una fila. B ya no encuentra una plaza libre y modifica cero filas. Solo A obtiene la reserva."}]} caption={"Compará las dos secuencias. Es una simulación conceptual."} />
+
+## Una prueba repetible
+
+1. Prepará una plaza libre y dos conexiones independientes.
+2. Coordiná el inicio de ambas solicitudes para que compitan por la misma fila.
+3. Comprobá que una sola reciba la confirmación y que la fila identifique a esa persona.
+
+<aside class="note gl-panel">El ejemplo supone identificadores válidos y el aislamiento predeterminado de PostgreSQL. Si una transacción falla, hay que tratar ese error antes de comunicar el resultado.</aside>
