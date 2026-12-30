@@ -1,0 +1,6 @@
+{
+  "framework": "astro",
+  "buildCommand": "npm run check && npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true
+}

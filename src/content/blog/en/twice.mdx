@@ -1,0 +1,42 @@
+---
+lang: "en"
+key: "dos-veces"
+title: "Two requests for the last spot"
+description: "A concurrency example with two requests, a single booking and a repeatable test."
+category: "Software engineering"
+order: 1
+related: "sm-finances"
+draft: true
+---
+
+import Example from '../../../components/Example.tsx'
+
+## The last spot
+
+There’s one spot left in a workshop. Two people see it and press “Book” at nearly the same time. Both get a confirmation. What went wrong?
+
+<p class="gl-note marginal">What happens between requests?</p>
+
+If the server checks availability first and records the booking later, there’s a gap between those operations. Another request can read the same value during that gap.
+
+> Seeing an open spot doesn’t reserve it.
+
+## Make the write conditional
+
+Suppose each spot has a single row in PostgreSQL. We can make the update conditional on the spot still being available, then check whether the database returned a row.
+
+<pre aria-label="SQL" tabindex="0"><code><b>UPDATE</b> seats
+<b>SET</b> booked_by = <span>$1</span>
+<b>WHERE</b> id = <span>$2</span>
+  <b>AND</b> booked_by <b>IS NULL</b>
+<b>RETURNING</b> id;</code></pre>
+
+<Example client:visible choices={[{"label": "Compare two steps", "answer": "A and B both read “available”. Both requests try to confirm the same spot."}, {"label": "Try one operation", "answer": "A changes one row. B finds no available spot and changes zero rows. Only A gets the booking."}]} caption={"Compare the two sequences in this conceptual simulation."} />
+
+## A repeatable test
+
+1. Set up one available spot and two independent connections.
+2. Coordinate the two requests so they compete for the same row.
+3. Check that only one receives a confirmation and that the row identifies that person.
+
+<aside class="note gl-panel">This example assumes valid identifiers and the default PostgreSQL isolation level. Handle any transaction errors before reporting the outcome.</aside>

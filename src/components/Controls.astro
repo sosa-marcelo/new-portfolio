@@ -1,0 +1,51 @@
+<button aria-label="Theme" id="theme">
+  <svg
+    aria-hidden="true"
+    class="moon"
+    fill="none"
+    height="22"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.8"
+    viewBox="0 0 24 24"
+    width="22"
+  >
+    <path d="M21 13A9.3 9.3 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"></path>
+  </svg>
+  <svg
+    aria-hidden="true"
+    class="sun"
+    fill="none"
+    height="22"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.8"
+    viewBox="0 0 24 24"
+    width="22"
+  >
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path>
+  </svg>
+</button>
+<button
+  aria-controls="nav"
+  aria-expanded="false"
+  aria-label={Astro.props.lang === 'es' ? 'Menú' : 'Menu'}
+  class="menu"
+>
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="23"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.8"
+    viewBox="0 0 24 24"
+    width="23"
+  >
+    <path d="M2 8H22 M2 16H22"></path>
+  </svg>
+</button>

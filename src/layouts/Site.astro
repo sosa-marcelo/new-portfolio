@@ -1,0 +1,168 @@
+---
+import Mark from '../components/Mark.astro'
+import Controls from '../components/Controls.astro'
+import Social from '../components/Social.astro'
+import { labels, other, url, production, type Lang, type Section } from '../lib/site'
+import '../styles/utilities.css'
+import '../styles/site.css'
+interface Props {
+  lang: Lang
+  section: Section
+  title: string
+  description: string
+  path: string
+  translation?: string
+  article?: boolean
+  draft?: boolean
+  root?: boolean
+  date?: Date
+}
+const { lang, section, title, description, path, translation, article, draft, root, date } =
+  Astro.props
+const en = lang === 'en',
+  alt = other(lang),
+  nav: Section[] = ['home', 'about', 'projects', 'blog', 'contact']
+const canonical = new URL(path, Astro.site)
+const image = new URL('/glosa/opengraph-marca.png', Astro.site)
+const index = production && !draft && !root && section !== 'missing'
+const name = title + ' · Marcelo Sosa'
+const person = {
+  '@type': 'Person',
+  name: 'Marcelo Sosa',
+  url: new URL(url(lang, 'home'), Astro.site),
+  sameAs: ['https://github.com/sosa-marcelo', 'https://linkedin.com/in/sosamarcelo'],
+}
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'BlogPosting' : section === 'about' ? 'ProfilePage' : 'WebPage',
+  url: canonical,
+  name,
+  headline: title,
+  description,
+  inLanguage: lang,
+  image,
+  author: person,
+  mainEntity: section === 'about' ? person : undefined,
+  datePublished: date?.toISOString(),
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{section==='home'?'Marcelo Sosa · Software Engineer':name}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={index ? 'index,follow' : 'noindex,nofollow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    {translation && <link rel="alternate" hreflang={alt} href={new URL(translation, Astro.site)} />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={'Marcelo Sosa · ' + lang.toUpperCase()}
+      href={'/' + lang + '/rss.xml'}
+    />
+    <link
+      rel="preload"
+      href="/glosa/fonts/work-sans-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/glosa/fonts/lora-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/glosa/brand.css" />
+    <link rel="icon" href="/glosa/favicon.ico" sizes="any" />
+    <link rel="icon" href="/glosa/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/glosa/apple-touch-icon.png" />
+    <link rel="manifest" href="/glosa/manifest.webmanifest" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+    ></script>
+    <script is:inline>
+      const doc = document.documentElement
+      doc.classList.add('js')
+      let preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        preferred = localStorage.getItem('ms-theme') || preferred
+      } catch {}
+      doc.dataset.theme = preferred
+    </script>
+    {root && <script is:inline>
+      let language = navigator.language
+      try {
+        language = localStorage.getItem('ms-lang') || language
+      } catch {}
+      location.replace(
+        (language.toLowerCase().startsWith('en') ? '/en/' : '/es/') +
+          location.search +
+          location.hash,
+      )
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {en ? 'Skip to content' : 'Saltar al contenido'}
+    </a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href={url(lang, 'home')} aria-label="Marcelo Sosa">
+          <Mark />
+        </a>
+        <nav id="nav" aria-label={en ? 'Main' : 'Principal'}>
+          {nav.map((k) => (
+            <a href={url(lang, k)} aria-current={section === k ? 'page' : undefined}>
+              {labels[lang][k]}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <a
+            class="language"
+            href={translation ?? url(alt, section)}
+            hreflang={alt}
+            aria-label={en ? 'Switch to Spanish' : 'Cambiar a inglés'}
+          >
+            {alt.toUpperCase()}
+          </a>
+          <span class="line"></span>
+          <Controls lang={lang} />
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href={url(lang, 'home')} aria-label="Marcelo Sosa">
+          <Mark />
+        </a>
+        <Social lang={lang} />
+        <div class="footer-pages">
+          {nav.slice(1).map((k) => (
+            <a href={url(lang, k)}>{labels[lang][k]}</a>
+          ))}
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../lib/navigation'
+    </script>
+  </body>
+</html>

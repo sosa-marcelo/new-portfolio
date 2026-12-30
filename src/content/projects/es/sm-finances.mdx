@@ -1,0 +1,35 @@
+---
+lang: "es"
+key: "sm-finances"
+title: "SM Finances"
+description: "Una aplicación móvil para gestionar las finanzas personales y compartidas."
+category: "Aplicación móvil"
+order: 1
+related: "organizacion"
+cover: "/coins.webp"
+status: "En desarrollo"
+---
+
+## ¿Qué parte del ingreso sigue libre?
+
+Si ya reservé dinero para el alquiler, ese monto puede seguir en mi cuenta. ¿Cómo sé cuánto puedo destinar a otra cosa sin contar dos veces el mismo dinero?
+
+<p class="gl-note marginal">¿Cuánto queda por asignar?</p>
+
+## Mi parte del proyecto
+
+Desarrollo SM Finances para llevar las cuentas personales y compartidas. Trabajo en la aplicación móvil con Expo y React Native, y en el modelo de datos con PostgreSQL y Supabase. También me ocupo de las migraciones, las pruebas y la automatización de despliegues.
+
+## Separar dos preguntas
+
+El saldo responde cuánto hay en la cuenta. Para decidir cuánto queda por asignar en el mes, en este ejemplo parto de los ingresos y resto las asignaciones. Así puedo reservar dinero antes de gastarlo.
+
+## El cálculo en un mes de ejemplo
+
+<figure class="budget"><dl class="gl-panel"><div><dt>Ingresos</dt><dd>Gs 4.000.000</dd></div><div><dt>Asignado</dt><dd>Gs 3.500.000</dd></div><div><dt>Sin asignar</dt><dd>Gs 500.000</dd></div></dl><figcaption>Ejemplo de presupuesto mensual con datos ficticios. Es una ilustración del cálculo.</figcaption></figure>
+
+De los cuatro millones de guaraníes, quedan quinientos mil sin destino. Ese resultado describe el presupuesto, incluso si todavía no se pagó el alquiler.
+
+## Qué falta validar
+
+La aplicación sigue en desarrollo. Quiero comprobar si, al ver esos tres valores, una persona distingue cuánto puede asignar y cuánto tiene en su cuenta. El código y los datos reales son privados.

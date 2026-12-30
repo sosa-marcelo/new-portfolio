@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content'
+import { href, labels, url, minutes, type Entry } from '../lib/site'
+import Mark from './Mark.astro'
+interface Props {
+  entry: Entry
+  related?: Entry
+}
+const { entry, related } = Astro.props
+const { Content, headings } = await render(entry)
+const { lang, title, description, category } = entry.data
+const en = lang === 'en',
+  project = entry.collection === 'projects'
+---
+
+<div class="page wrap">
+  <div class="front">
+    <div class="crumb">
+      <a href={url(lang, entry.collection)}>{labels[lang][entry.collection]}</a>
+    </div>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <div class="meta">
+      <span>{category}</span>
+      <i></i>
+      {entry.collection === 'projects' ? (
+        entry.data.status
+      ) : (
+        <>
+          {entry.data.draft
+            ? en
+              ? 'Sample article'
+              : 'Texto de muestra'
+            : entry.data.date?.toISOString().slice(0, 10)}
+          <i></i>
+          <time datetime={'PT' + minutes(entry) + 'M'}>
+            {minutes(entry)}
+            {en ? ' min read' : ' min de lectura'}
+          </time>
+        </>
+      )}
+    </div>
+  </div>
+  {project && (
+    <div class="signed">
+      <span>{en ? 'A project by' : 'Un proyecto de'}</span>
+      <span role="img" aria-label="Marcelo Sosa">
+        <Mark />
+      </span>
+    </div>
+  )}
+  <div class="case">
+    <aside>
+      {headings.some((h) => h.depth === 2) && (
+        <strong>{en ? 'On this page' : 'En esta página'}</strong>
+      )}
+      {headings
+        .filter((h) => h.depth === 2)
+        .map((h) => (
+          <a href={'#' + h.slug}>{h.text}</a>
+        ))}
+    </aside>
+    <article class="prose min-w-0 site-copy">
+      <Content />
+    </article>
+  </div>
+  {related && (
+    <div class="related">
+      <span class="sub">
+        {project
+          ? en
+            ? 'Next project'
+            : 'Otro proyecto'
+          : en
+            ? 'Related project'
+            : 'Proyecto relacionado'}
+      </span>
+      <h2>
+        <a class="read" href={href(related)}>
+          {related.data.title}
+        </a>
+      </h2>
+    </div>
+  )}
+</div>

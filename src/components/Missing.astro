@@ -1,0 +1,19 @@
+---
+import { labels, descriptions, url, type Lang } from '../lib/site'
+const lang = Astro.props.lang as Lang
+---
+
+<div class="page wrap">
+  <div class="front">
+    <p class="crumb">404</p>
+    <h1>{labels[lang].missing}</h1>
+    <p class="lead">{descriptions[lang].missing}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      {(['home', 'projects', 'blog'] as const).map((k) => (
+        <a class="inline" href={url(lang, k)}>
+          {labels[lang][k]}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>

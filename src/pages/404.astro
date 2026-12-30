@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro'
+import Missing from '../components/Missing.astro'
+import { labels, descriptions } from '../lib/site'
+---
+
+<Site
+  lang="es"
+  section="missing"
+  path="/es/404/"
+  title={labels.es.missing}
+  description={descriptions.es.missing}
+  translation="/en/404/"
+>
+  <Missing lang="es" />
+</Site>

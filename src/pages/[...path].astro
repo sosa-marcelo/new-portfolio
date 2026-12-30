@@ -1,0 +1,177 @@
+---
+import Site from '../layouts/Site.astro'
+import Hero from '../components/Hero.astro'
+import AboutES from '../components/AboutES.astro'
+import AboutEN from '../components/AboutEN.astro'
+import Missing from '../components/Missing.astro'
+import Detail from '../components/Detail.astro'
+import Posts from '../components/Posts'
+import ProjectGrid from '../components/ProjectGrid.astro'
+import {
+  locales,
+  other,
+  labels,
+  descriptions,
+  url,
+  href,
+  loadEntries,
+  localize,
+  minutes,
+  type Lang,
+  type Section,
+  type Entry,
+} from '../lib/site'
+interface Props {
+  lang: Lang
+  section: Section
+  entry?: Entry
+  root?: boolean
+}
+export async function getStaticPaths() {
+  const paths: Array<{ params: { path: string | undefined }; props: Props }> = [
+    { params: { path: undefined }, props: { lang: 'es', section: 'home', root: true } },
+  ]
+  for (const lang of locales) {
+    for (const section of Object.keys(labels[lang]) as Section[]) {
+      paths.push({ params: { path: url(lang, section).slice(1, -1) }, props: { lang, section } })
+    }
+  }
+  for (const entry of await loadEntries())
+    paths.push({
+      params: { path: href(entry).slice(1, -1) },
+      props: { lang: entry.data.lang, section: entry.collection, entry },
+    })
+  return paths
+}
+const { lang, section, entry, root } = Astro.props
+const en = lang === 'en',
+  l = labels[lang],
+  alt = other(lang)
+const entries = await loadEntries()
+const selected = localize(entries, lang)
+const projects = selected.filter((e) => e.collection === 'projects')
+const posts = selected
+  .filter((e) => e.collection === 'blog')
+  .map((e) => ({
+    ...e.data,
+    date: e.data.date?.toISOString().slice(0, 10),
+    url: href(e),
+    minutes: minutes(e),
+  }))
+const counterpart =
+  entry &&
+  entries.find(
+    (e) =>
+      e.collection === entry.collection && e.data.key === entry.data.key && e.data.lang === alt,
+  )
+const translation = entry ? (counterpart ? href(counterpart) : undefined) : url(alt, section)
+const title = entry?.data.title ?? (section === 'home' ? 'Software Engineer' : l[section])
+const description = entry?.data.description ?? descriptions[lang][section]
+const jobs = [
+  ['Mango', 'Backend Developer', en ? '2026 – Now' : '2026 – Hoy'],
+  ['Vaquita', 'Full-Stack Developer', '2025 – 2026'],
+  ['Monchis', 'Backend Developer', '2024 – 2025'],
+  ['Penguin Lab', 'Web Developer', '2023 – 2024'],
+]
+---
+
+<Site
+  {lang}
+  {section}
+  {title}
+  {description}
+  {translation}
+  {root}
+  path={entry ? href(entry) : url(lang, section)}
+  draft={entry?.data.draft}
+  article={entry?.collection === 'blog'}
+  date={entry?.collection === 'blog' ? entry.data.date : undefined}
+>
+  {entry ? (
+    <Detail {entry} related={projects.find((p) => p.data.key === entry.data.related)} />
+  ) : (
+    <>
+      {section === 'home' && (
+        <>
+          <Hero {lang} />
+          <div class="wrap">
+            <section class="band">
+              <div class="row">
+                <h2>{en ? 'Selected projects' : 'Proyectos destacados'}</h2>
+                <a class="inline" href={url(lang, 'projects')}>
+                  {en ? 'All projects' : 'Ver todos los proyectos'}
+                </a>
+              </div>
+              <ProjectGrid projects={projects.slice(0, 2)} home />
+            </section>
+            {posts.length > 0 && (
+              <section class="band">
+                <div class="row">
+                  <h2>{en ? 'From the blog' : 'Del blog'}</h2>
+                  <a class="inline" href={url(lang, 'blog')}>
+                    {en ? 'View blog' : 'Ir al blog'}
+                  </a>
+                </div>
+                <Posts {lang} posts={posts.slice(0, 3)} />
+              </section>
+            )}
+            <section class="band split">
+              <div>
+                <h2>{en ? 'Experience' : 'Trayectoria'}</h2>
+                <a class="inline" href={url(lang, 'about')}>
+                  {en ? 'More about me' : 'Más sobre mí'}
+                </a>
+              </div>
+              <div>
+                {jobs.map(([name, role, period]) => (
+                  <div class="job">
+                    <h3>{name}</h3>
+                    <p>{role}</p>
+                    <small>{period}</small>
+                  </div>
+                ))}
+              </div>
+            </section>
+            <section class="closing band">
+              <h2>{en ? 'Let’s talk.' : '¿Conversamos?'}</h2>
+              <p>
+                {en
+                  ? 'If you have a question about a project or want to tell me what you’re working on, I’d love to hear from you.'
+                  : 'Si querés comentar un proyecto o contarme en qué estás trabajando, me gustaría leerte.'}
+              </p>
+              <a class="inline" href={url(lang, 'contact')}>
+                {en ? 'Get in touch' : 'Cómo contactarme'}
+              </a>
+            </section>
+          </div>
+        </>
+      )}
+      {section === 'about' && (en ? <AboutEN /> : <AboutES />)}
+      {section === 'missing' && <Missing {lang} />}
+      {section === 'contact' && <Hero {lang} contact />}
+      {(section === 'blog' || section === 'projects') && (
+        <div class="page wrap">
+          <div class="front">
+            <h1>{title}</h1>
+            <p class="lead">{description}</p>
+          </div>
+          {section === 'blog' ? (
+            <Posts client:load {lang} {posts} search />
+          ) : (
+            <>
+              <ProjectGrid {projects} />
+              <div class="related">
+                <span class="sub">{en ? 'Keep reading' : 'Para seguir leyendo'}</span>
+                <h2>
+                  <a class="read" href={url(lang, 'blog')}>
+                    Blog
+                  </a>
+                </h2>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </>
+  )}
+</Site>

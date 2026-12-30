@@ -1,0 +1,123 @@
+---
+import { existsSync } from 'node:fs'
+const url = '/Marcelo-Sosa-en.pdf'
+const hasCV = existsSync('public' + url)
+---
+
+<div class="page wrap">
+  <div class="front portrait-box">
+    <div>
+      <h1>About</h1>
+      <p class="lead">
+        I’m Marcelo, a software engineer in Asunción. I’m curious about what happens between a click
+        and the moment a transaction is recorded.
+      </p>
+      <p class="lead">
+        That question took me from e-commerce orders to financial transactions in fintech. Today I
+        work on the backend team at Mango.
+      </p>
+      {hasCV && (
+        <div class="links">
+          <a class="inline" download href={url}>
+            Download CV
+          </a>
+        </div>
+      )}
+    </div>
+    <figure>
+      <div class="photo">
+        <span aria-hidden="true" class="gl-mark">
+          <img alt="" class="gl-main" height="100" src="/glosa/simbolo-principal.svg" width="100" />
+          <img alt="" class="gl-inverse" height="100" src="/glosa/simbolo-blanco.svg" width="100" />
+        </span>
+      </div>
+    </figure>
+  </div>
+  <section class="band split">
+    <div>
+      <h2>Experience</h2>
+    </div>
+    <div class="full">
+      <div class="job">
+        <h3>Mango</h3>
+        <p>Backend Developer</p>
+        <small>Mar 2026 – Present</small>
+        <p>
+          I designed a configurable engine to normalize biometric signals. I also worked on
+          development workflows with AI agents and human review of sensitive changes.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Vaquita</h3>
+        <p>Full-Stack Developer</p>
+        <small>Aug 2025 – Mar 2026</small>
+        <p>
+          I designed an expense analysis feature with classification rules. Investigating financial
+          inconsistencies led me to resolve concurrency issues using transactional locks.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Monchis</h3>
+        <p>Backend Developer</p>
+        <small>Jan 2024 – Jun 2025</small>
+        <p>
+          I optimized PostgreSQL queries and integrated order and preparation time services. I
+          worked with AWS Lambda, caching and persistence.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Penguin Lab</h3>
+        <p>Web Developer</p>
+        <small>Mar 2023 – Jan 2024</small>
+        <p>
+          At the Software Factory, I led three junior developers and worked on a real estate
+          application and interactive data visualizations.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="band split">
+    <div>
+      <h2>Teaching and learning</h2>
+    </div>
+    <div class="prose">
+      <p>
+        As a programming instructor, I facilitated workshops and coached hackathon teams. When
+        working with someone starting out, I want them to be able to explain why they chose an
+        approach and what they would try if it failed.
+      </p>
+      <p>
+        I’ve studied computer engineering at Universidad Americana since 2024. Outside work, I
+        explore what it takes to build my own products, from data modeling to everyday use.
+      </p>
+    </div>
+  </section>
+  <section class="band split">
+    <div>
+      <h2>How I work</h2>
+      <figure class="wing">
+        <img
+          alt="Engraved dragonfly with its wings spread"
+          loading="lazy"
+          src="/glosa/libelula.webp"
+        />
+        <figcaption class="gl-note">What needs my review?</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>
+        I work with TypeScript, JavaScript, Node.js, NestJS and Express on the backend and React on
+        the frontend. I use SQL and PostgreSQL for data modeling and have also worked with MongoDB,
+        Redis and Supabase.
+      </p>
+      <p>
+        I’ve worked with AWS Lambda, API Gateway, S3 and CloudWatch. My automation toolkit includes
+        Python, Git and CI/CD. With tools like Codex and Claude Code, I’m interested in deciding
+        what to delegate and where human review matters.
+      </p>
+      <a class="inline" href="/en/projects/">
+        See my projects
+      </a>
+    </div>
+  </section>
+</div>

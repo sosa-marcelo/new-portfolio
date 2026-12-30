@@ -1,0 +1,35 @@
+---
+lang: "en"
+key: "sm-finances"
+title: "SM Finances"
+description: "A mobile app for managing personal and shared finances."
+category: "Mobile app"
+order: 1
+related: "organizacion"
+cover: "/coins.webp"
+status: "In development"
+---
+
+## How much income is still available?
+
+If I set money aside for rent, it may still be in my account. How can I tell what I can allocate elsewhere without counting the same money twice?
+
+<p class="gl-note marginal">How much is still unallocated?</p>
+
+## My role
+
+I’m building SM Finances for personal and shared finances. I work on the mobile app with Expo and React Native, and on the data model with PostgreSQL and Supabase. I also handle migrations, testing and deployment automation.
+
+## Two different questions
+
+The balance shows how much is in the account. To work out how much I can still allocate this month, I subtract allocations from income in this example. That lets me earmark money before spending it.
+
+## A sample month
+
+<figure class="budget"><dl class="gl-panel"><div><dt>Income</dt><dd>Gs 4,000,000</dd></div><div><dt>Allocated</dt><dd>Gs 3,500,000</dd></div><div><dt>Unallocated</dt><dd>Gs 500,000</dd></div></dl><figcaption>Illustrative monthly budget with fictional data.</figcaption></figure>
+
+Of the four million guaraníes, five hundred thousand are still unallocated. That figure describes the budget even if rent has yet to be paid.
+
+## What I still need to test
+
+The app is in development. I want to test whether someone reading those three figures can distinguish what they can still allocate from what is in their account. The code and personal data are private.
