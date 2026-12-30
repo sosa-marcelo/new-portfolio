@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
+export const contactEmail = 'sosamarcelo92@gmail.com'
 export const locales = ['es', 'en'] as const
 export type Lang = (typeof locales)[number]
 export const routes = {
@@ -47,7 +48,7 @@ export const descriptions = {
       'Dos problemas cotidianos que me llevaron a construir una aplicación y a diseñar una forma de organizar mi trabajo.',
     blog: 'Notas sobre ingeniería de software, productos propios y las decisiones que tomo mientras los construyo.',
     contact:
-      'Si querés hablar de una oportunidad laboral, colaborar o hacerme una pregunta sobre un proyecto, escribime por LinkedIn.',
+      'Si querés hablar de una oportunidad laboral, colaborar o hacerme una pregunta sobre un proyecto, escribime por correo o por LinkedIn.',
     missing: 'Revisá la dirección o volvé al inicio para seguir explorando.',
   },
   en: {
@@ -57,7 +58,7 @@ export const descriptions = {
       'Two everyday problems that led me to build an app and design a way to organize my work.',
     blog: 'Notes on software engineering, personal projects and the decisions I make while building them.',
     contact:
-      'For work opportunities, collaborations or questions about a project, get in touch on LinkedIn.',
+      'For work opportunities, collaborations or questions about a project, send me an email or message me on LinkedIn.',
     missing: 'Check the address or go back to the homepage.',
   },
 }

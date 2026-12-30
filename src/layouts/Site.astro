@@ -154,9 +154,11 @@ const schema = {
           <Mark />
         </a>
         <Social lang={lang} />
-        {nav.slice(1).map((k) => (
-          <a href={url(lang, k)}>{labels[lang][k]}</a>
-        ))}
+        <div class="footer-pages">
+          {nav.slice(1).map((k) => (
+            <a href={url(lang, k)}>{labels[lang][k]}</a>
+          ))}
+        </div>
       </div>
     </footer>
     <script>

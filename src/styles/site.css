@@ -1,3 +1,14 @@
+/* Keep the navigation font in the cached, render-blocking stylesheet. */
+@font-face {
+  font-family: 'Work Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('../fonts/work-sans-400.woff2?inline') format('woff2');
+}
+html {
+  overflow-y: scroll;
+}
 :root {
   --paper: var(--gl-bg);
   --tint: var(--gl-panel);
@@ -283,17 +294,22 @@ p a:hover,
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  background: white;
+  background: transparent;
   isolation: isolate;
 }
 .landscape img {
   width: 100%;
 }
-[data-theme='dark'] .hero .landscape {
-  width: min(49vw, 746px);
-  right: var(--gutter);
-  border-radius: 0;
-  overflow: hidden;
+.print-palette {
+  position: absolute;
+}
+[data-theme='dark'] .landscape img {
+  filter: url('#bahia-night');
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .landscape img {
+    filter: url('#bahia-night');
+  }
 }
 .location {
   gap: 10px;
@@ -432,7 +448,18 @@ footer {
   padding: 32px 0;
   flex-wrap: wrap;
 }
-.foot > a:not(:first-child) {
+.footer-pages {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  flex-wrap: wrap;
+}
+.footer-pages a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
   font-size: 0.94rem;
 }
 .foot .social {
@@ -970,20 +997,6 @@ dialog input {
   .case > aside {
     margin-bottom: 30px;
   }
-  .foot {
-    gap: 16px 25px;
-  }
-  .foot .social {
-    margin-left: 0;
-  }
-  .foot > a {
-    min-height: 36px;
-    display: flex;
-    align-items: center;
-  }
-  .foot > a:first-child {
-    width: 100%;
-  }
   .closing {
     padding-block: 48px;
   }
@@ -1263,9 +1276,6 @@ figcaption,
   .hero .landscape {
     max-width: calc(50% + 105px);
   }
-  [data-theme='dark'] .hero .landscape {
-    width: min(43vw, 615px);
-  }
 }
 @media (max-width: 1050px) {
   .brand .gl-mark {
@@ -1303,11 +1313,19 @@ figcaption,
   .intro {
     padding-block: 45px;
   }
-  .foot .brand {
-    width: auto;
-  }
   .foot {
-    gap: 15px;
+    gap: 10px 0;
+  }
+  .foot .gl-mark {
+    --gl-width: clamp(96px, calc(85vw - 163px), 150px);
+  }
+  .footer-pages {
+    flex-basis: 100%;
+    gap: 0 10px;
+    justify-content: space-between;
+  }
+  .footer-pages a {
+    font-size: clamp(0.8125rem, 4vw, 0.94rem);
   }
 }
 @media (max-width: 700px) {
@@ -1322,10 +1340,6 @@ figcaption,
   .hero .landscape {
     margin: 5px 0 20px;
   }
-  [data-theme='dark'] .hero .landscape {
-    width: calc(100% - 2 * var(--gutter));
-    margin-block: 30px 35px;
-  }
   .signed {
     margin: -12px 0 30px;
   }
@@ -1335,12 +1349,6 @@ figcaption,
   .job small,
   .full .job small {
     font-size: 0.8rem;
-  }
-  .foot .social {
-    margin-left: auto;
-  }
-  .foot {
-    gap: 12px 20px;
   }
 }
 @media (max-width: 380px) {
@@ -1439,7 +1447,7 @@ body,
 }
 nav a,
 .tools a,
-.foot > a:not(.brand),
+.footer-pages a,
 .case > aside a,
 .project :is(h2, h3),
 .post :is(h2, h3),
@@ -1452,7 +1460,7 @@ nav a,
 nav a[aria-current],
 a:hover,
 .inline:hover,
-.foot > a:not(.brand):hover,
+.footer-pages a:hover,
 .case > aside a:hover,
 .project:hover :is(h2, h3),
 .post:hover :is(h2, h3),
@@ -1507,7 +1515,7 @@ button,
   position: absolute;
   left: 6%;
   top: 8%;
-  color: var(--gl-carmin);
+  color: var(--wine);
   transform: rotate(-4deg);
   max-width: 50%;
   text-wrap: balance;
@@ -1590,9 +1598,6 @@ dl.gl-panel dt {
   .hero .landscape {
     width: 51vw;
   }
-  [data-theme='dark'] .hero .landscape {
-    width: 42vw;
-  }
   .intro p {
     max-width: 41vw;
   }
@@ -1623,10 +1628,6 @@ dl.gl-panel dt {
   }
 }
 @media (min-width: 701px) and (max-width: 900px) {
-  .landscape,
-  .hero[data-theme='dark'] .landscape {
-    background: transparent;
-  }
   .hero .landscape .city {
     display: block;
     position: static;
@@ -1637,17 +1638,13 @@ dl.gl-panel dt {
   }
 }
 @media (max-width: 700px) {
-  .hero .landscape,
-  [data-theme='dark'] .hero .landscape {
-    align-self: center;
-    right: auto;
-    width: calc(100% - 2 * var(--gutter));
+  .hero .landscape {
+    align-self: flex-end;
+    right: 0;
+    width: 100%;
     overflow: visible;
     background: transparent;
     margin: 10px 0 40px;
-  }
-  [data-theme='dark'] .hero .landscape {
-    margin-top: 24px;
   }
   .hero .landscape .city {
     display: block;
@@ -1687,13 +1684,7 @@ dl.gl-panel dt {
     display: none;
   }
 }
-@media (min-width: 901px) and (max-width: 1210px) {
-  [data-theme='dark'] .hero .city {
-    left: 4%;
-    top: 5%;
-    max-width: 72%;
-  }
-}
+
 @media (max-width: 340px) {
   .intro .gl-h1 {
     letter-spacing: -0.052em;
@@ -1731,4 +1722,19 @@ html:not(.js) :is(.menu, #theme, .search, .switch, .js-only) {
 }
 .site-copy {
   overflow-wrap: anywhere;
+}
+
+.hero.contact .contact-links {
+  max-width: min(41vw, 460px);
+  gap: 4px 24px;
+}
+.contact-links .email {
+  flex-basis: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .hero.contact .contact-links {
+    max-width: 100%;
+  }
 }

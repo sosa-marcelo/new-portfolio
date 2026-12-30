@@ -1,5 +1,9 @@
 ---
-const { lang, contact = false } = Astro.props
+import { contactEmail, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
 ---
 
 <div class="social">
@@ -44,25 +48,23 @@ const { lang, contact = false } = Astro.props
       ></path>
     </svg>
   </a>
-  {contact && (
-    <a
-      aria-label={lang === 'es' ? 'Contacto' : 'Contact'}
-      href={lang === 'es' ? '/es/contacto/' : '/en/contact/'}
+  <a
+    aria-label={lang === 'es' ? 'Enviar correo a Marcelo Sosa' : 'Email Marcelo Sosa'}
+    href={'mailto:' + contactEmail}
+  >
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="23"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="1.8"
+      viewBox="0 0 24 24"
+      width="23"
     >
-      <svg
-        aria-hidden="true"
-        fill="none"
-        height="23"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="1.8"
-        viewBox="0 0 24 24"
-        width="23"
-      >
-        <rect height="16" rx="2.5" width="20" x="2" y="4"></rect>
-        <path d="m3 6 9 7 9-7"></path>
-      </svg>
-    </a>
-  )}
+      <rect height="16" rx="2.5" width="20" x="2" y="4"></rect>
+      <path d="m3 6 9 7 9-7"></path>
+    </svg>
+  </a>
 </div>
